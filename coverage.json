@@ -1,0 +1,86 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:49:40.832Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-5",
+        "summary": "Standardize wallet and withdrawal amount units end-to-end so that all wallet balances, transactions, fee calculations, and withdrawal request amounts are consistently treated as minor units (e.g., cents) without any additional re-scaling or reinterpretation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/money.ts",
+          "frontend/src/components/user/QuickActions.tsx",
+          "frontend/src/components/user/WalletOverview.tsx",
+          "frontend/src/components/user/TransactionHistory.tsx",
+          "frontend/src/components/user/PendingWithdrawalRequests.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/money.ts",
+          "frontend/src/components/user/QuickActions.tsx",
+          "frontend/src/components/user/WalletOverview.tsx",
+          "frontend/src/components/user/TransactionHistory.tsx",
+          "frontend/src/components/user/PendingWithdrawalRequests.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Enforce wallet balance validation in the backend for withdrawal creation and confirmation so a withdrawal cannot be created or confirmed if the available wallet balance for the selected currency is insufficient.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "On successful withdrawal confirmation, persist the updated withdrawal request status and apply realistic balance impact by deducting the withdrawal request’s original amount (minor units) from the caller’s wallet balance for that currency and recording an associated withdrawal transaction, without changing the current UI/user flow.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Adjust mock wallet credit paths (mock earnings generation and any other mock credits) so that credited wallet amounts are produced in the same minor-unit representation used by deposits, withdrawals, and fee calculations.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/frontend/canister.yaml",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/user/PendingWithdrawalRequests.tsx",
+    "frontend/src/components/user/QuickActions.tsx",
+    "frontend/src/components/user/TransactionHistory.tsx",
+    "frontend/src/components/user/WalletOverview.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/utils/money.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

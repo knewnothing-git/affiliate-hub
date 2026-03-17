@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Standardize frontend money parsing/formatting to minor units for withdrawals and wallet displays",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Ensure all amounts sent to backend and displayed in UI are consistently treated as minor units (e.g., cents) without double-scaling or floating-point rounding errors.",
+      "acceptanceCriteria": [
+        "When a user enters `10.00` in the existing Withdraw dialog, the backend receives and stores the withdrawal request amount as `1000` (minor units), not `10` and not `100000`.",
+        "Fee calculation (`calculateWithdrawalFees`) operates on the same minor-unit amount that was submitted from the frontend and returns fee breakdown fields in minor units.",
+        "Wallet balances displayed in the existing UI remain correct and consistent with stored minor units (no UI/UX changes required)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/money.ts",
+          "operation": "create",
+          "description": "Add shared helpers to (1) parse user-entered decimal currency strings into minor units using string-based parsing (avoiding float rounding/double-scaling) and (2) format bigint minor units into a fixed 2-decimal display string."
+        },
+        {
+          "path": "frontend/src/components/user/QuickActions.tsx",
+          "operation": "modify",
+          "description": "Replace parseFloat()*100 conversions with the new money parsing helper so withdrawal request amounts and deposit amounts are always submitted to backend as minor units exactly once; update amount formatting to use the shared minor-unit formatter (keep the same UI/UX flow and copy)."
+        },
+        {
+          "path": "frontend/src/components/user/WalletOverview.tsx",
+          "operation": "modify",
+          "description": "Update balance and credit event rendering to format from bigint minor units using the shared formatter (and compute totals using bigint math) to keep display consistent with stored minor units without introducing scaling discrepancies."
+        },
+        {
+          "path": "frontend/src/components/user/TransactionHistory.tsx",
+          "operation": "modify",
+          "description": "Use the shared minor-unit formatter for transaction amount display to ensure consistent minor-unit interpretation across deposits/withdrawals/conversions."
+        },
+        {
+          "path": "frontend/src/components/user/PendingWithdrawalRequests.tsx",
+          "operation": "modify",
+          "description": "Use the shared minor-unit formatter for request amount and confirmedAmount display so withdrawal amounts are consistently presented as minor units converted to 2-decimal strings."
+        }
+      ]
+    }
+  ]
+}

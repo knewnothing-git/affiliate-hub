@@ -1,0 +1,96 @@
+{
+  "kind": "build_request",
+  "title": "Fix withdrawal decimal handling and enforce wallet balance validation end-to-end",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "text": "Standardize wallet and withdrawal amount units end-to-end so that all wallet balances, transactions, fee calculations, and withdrawal request amounts are consistently treated as minor units (e.g., cents) without any additional re-scaling or reinterpretation.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Please fix withdrawal amounts so decimals are handled correctly (10 becomes 10.00, not 1000)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a user enters `10.00` in the existing Withdraw dialog, the backend receives and stores the withdrawal request amount as `1000` (minor units), not `10` and not `100000`.",
+        "Fee calculation (`calculateWithdrawalFees`) operates on the same minor-unit amount that was submitted from the frontend and returns fee breakdown fields in minor units.",
+        "Wallet balances displayed in the existing UI remain correct and consistent with stored minor units (no UI/UX changes required)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Enforce wallet balance validation in the backend for withdrawal creation and confirmation so a withdrawal cannot be created or confirmed if the available wallet balance for the selected currency is insufficient.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "prevent withdrawals that exceed the user’s available wallet balance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`createWithdrawalRequest(amount, currency)` returns `#error(...)` when `amount` (minor units) is greater than the caller’s available balance for `currency`.",
+        "`confirmWithdrawalRequest(requestId, calculatedAmount)` traps or fails deterministically if the withdrawal request’s original amount exceeds the caller’s available balance at confirmation time (re-check balance at confirm time, not only at create time).",
+        "Balance validation is currency-specific (USD withdrawals only consider USD balance, etc.)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "On successful withdrawal confirmation, persist the updated withdrawal request status and apply realistic balance impact by deducting the withdrawal request’s original amount (minor units) from the caller’s wallet balance for that currency and recording an associated withdrawal transaction, without changing the current UI/user flow.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ensure the system validates available wallet balance before allowing a withdrawal. You’ll see accurate display values and realistic balance enforcement without any change to your current UI or UX."
+        ]
+      },
+      "acceptanceCriteria": [
+        "After `confirmWithdrawalRequest`, the corresponding request returned by `getWithdrawalRequests` shows `status = #confirmed` and `confirmedAmount` set (and this persists across subsequent calls).",
+        "After `confirmWithdrawalRequest`, the caller’s wallet balance for the request currency is reduced by exactly the request’s original `amount` (minor units).",
+        "After `confirmWithdrawalRequest`, `getTransactions(caller)` includes a new transaction with `transactionType = #withdrawal`, the correct `currency`, and an `amount` representing the withdrawal impact in minor units.",
+        "No frontend UI/UX changes are required to complete the withdrawal request + confirmation flow."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Adjust mock wallet credit paths (mock earnings generation and any other mock credits) so that credited wallet amounts are produced in the same minor-unit representation used by deposits, withdrawals, and fee calculations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Adjust mock earnings generation (and any other mock wallet credit paths) so credited wallet balances are consistent with the minor-unit representation used by withdrawals and fee calculations."
+        ]
+      },
+      "acceptanceCriteria": [
+        "`triggerManualSync`/mock earnings credits increase wallet balances by the correct minor-unit amounts (e.g., $120.00 credited as `12000` minor units, not `120`).",
+        "After a mock sync, the Wallet Overview in the existing UI displays amounts consistent with deposits/withdrawals (no 100x or 1/100x discrepancies)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in `backend/main.mo` (no additional backend services).",
+    "Do not change the current UI or UX flow for withdrawals (no new steps, screens, or altered interaction patterns).",
+    "Do not edit files under `frontend/src/components/ui` or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text and error messages."
+  ],
+  "nonGoals": [
+    "Fixing transaction ID collisions across currencies.",
+    "Fixing job ID collisions across job types.",
+    "Redesigning or refactoring wallet storage to an aggregated-per-currency model.",
+    "Implementing funds reservation/locking for multiple pending withdrawal requests beyond the explicit create/confirm balance checks.",
+    "Adding real affiliate network integrations or HTTP outcall usage."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-standardize-wallet-and-withdrawal-amount-units-end-to-end-so-that-all-wallet-balances-transactions-fee-calculations-and-withdrawal-request-amounts-are-consistently-treated-as-minor-units-e-g-cents-without-any-additional-re-scaling-or-reinterpretation",
+      "featureTitle": "Standardize wallet and withdrawal amount units end-to-end so that all wallet balances, transactions, fee calculations, and withdrawal request amounts are consistently treated as minor units (e.g., cents) without any additional re-scaling or reinterpretation.",
+      "files": [
+        "frontend/src/components/user/PendingWithdrawalRequests.tsx",
+        "frontend/src/components/user/QuickActions.tsx",
+        "frontend/src/components/user/TransactionHistory.tsx",
+        "frontend/src/components/user/WalletOverview.tsx",
+        "frontend/src/utils/money.ts"
+      ],
+      "components": [
+        "authorization@3.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

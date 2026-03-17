@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.125rem;
+        /* Cyberpunk color palette - Light mode with mild neutral tones */
+        --background: 0.97 0.005 250;
+        --foreground: 0.20 0.01 250;
+        --card: 0.99 0.003 250;
+        --card-foreground: 0.20 0.01 250;
+        --popover: 0.99 0.003 250;
+        --popover-foreground: 0.20 0.01 250;
+        /* Neon Cyan Primary */
+        --primary: 0.85 0.18 195;
+        --primary-foreground: 0.05 0 0;
+        /* Neon Magenta Secondary */
+        --secondary: 0.65 0.28 328;
+        --secondary-foreground: 0.98 0 0;
+        /* Amber/Yellow Accent */
+        --accent: 0.80 0.18 85;
+        --accent-foreground: 0.05 0 0;
+        --muted: 0.94 0.005 250;
+        --muted-foreground: 0.50 0.01 250;
+        --destructive: 0.58 0.24 27;
+        --destructive-foreground: 0.99 0 0;
+        --border: 0.30 0.15 195;
+        --input: 0.25 0.12 195;
+        --ring: 0.85 0.18 195;
+        --chart-1: 0.85 0.18 195;
+        --chart-2: 0.65 0.28 328;
+        --chart-3: 0.80 0.18 85;
+        --chart-4: 0.70 0.22 280;
+        --chart-5: 0.75 0.20 140;
+        --sidebar: 0.96 0.005 250;
+        --sidebar-foreground: 0.85 0.18 195;
+        --sidebar-primary: 0.85 0.18 195;
+        --sidebar-primary-foreground: 0.05 0 0;
+        --sidebar-accent: 0.94 0.005 250;
+        --sidebar-accent-foreground: 0.85 0.18 195;
+        --sidebar-border: 0.25 0.15 195;
+        --sidebar-ring: 0.85 0.18 195;
+    }
+
+    .dark {
+        /* Deep black cyberpunk background */
+        --background: 0.04 0 0;
+        --foreground: 0.95 0.05 195;
+        --card: 0.08 0 0;
+        --card-foreground: 0.90 0.08 195;
+        --popover: 0.10 0 0;
+        --popover-foreground: 0.90 0.08 195;
+        /* Neon Cyan Primary */
+        --primary: 0.85 0.18 195;
+        --primary-foreground: 0.05 0 0;
+        /* Neon Magenta Secondary */
+        --secondary: 0.65 0.28 328;
+        --secondary-foreground: 0.98 0 0;
+        /* Amber/Yellow Accent */
+        --accent: 0.80 0.18 85;
+        --accent-foreground: 0.05 0 0;
+        --muted: 0.15 0 0;
+        --muted-foreground: 0.55 0.08 195;
+        --destructive: 0.62 0.24 27;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.30 0.15 195;
+        --input: 0.12 0.08 195;
+        --ring: 0.85 0.18 195;
+        --chart-1: 0.85 0.18 195;
+        --chart-2: 0.65 0.28 328;
+        --chart-3: 0.80 0.18 85;
+        --chart-4: 0.70 0.22 280;
+        --chart-5: 0.75 0.20 140;
+        --sidebar: 0.08 0 0;
+        --sidebar-foreground: 0.85 0.18 195;
+        --sidebar-primary: 0.85 0.18 195;
+        --sidebar-primary-foreground: 0.05 0 0;
+        --sidebar-accent: 0.15 0 0;
+        --sidebar-accent-foreground: 0.85 0.18 195;
+        --sidebar-border: 0.25 0.15 195;
+        --sidebar-ring: 0.85 0.18 195;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Rajdhani', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-display {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+}
+
+@layer components {
+    /* Cyberpunk glow effects */
+    .cyber-glow {
+        box-shadow: 
+            0 0 10px oklch(var(--primary) / 0.3),
+            0 0 20px oklch(var(--primary) / 0.2),
+            0 0 30px oklch(var(--primary) / 0.1);
+    }
+
+    .cyber-glow-secondary {
+        box-shadow: 
+            0 0 10px oklch(var(--secondary) / 0.3),
+            0 0 20px oklch(var(--secondary) / 0.2),
+            0 0 30px oklch(var(--secondary) / 0.1);
+    }
+
+    .cyber-glow-accent {
+        box-shadow: 
+            0 0 10px oklch(var(--accent) / 0.3),
+            0 0 20px oklch(var(--accent) / 0.2),
+            0 0 30px oklch(var(--accent) / 0.1);
+    }
+
+    /* Angled corner cuts */
+    .cyber-cut-corner {
+        clip-path: polygon(
+            0 8px,
+            8px 0,
+            calc(100% - 8px) 0,
+            100% 8px,
+            100% calc(100% - 8px),
+            calc(100% - 8px) 100%,
+            8px 100%,
+            0 calc(100% - 8px)
+        );
+    }
+
+    .cyber-cut-corner-sm {
+        clip-path: polygon(
+            0 4px,
+            4px 0,
+            calc(100% - 4px) 0,
+            100% 4px,
+            100% calc(100% - 4px),
+            calc(100% - 4px) 100%,
+            4px 100%,
+            0 calc(100% - 4px)
+        );
+    }
+
+    /* Grid background */
+    .cyber-grid-bg {
+        background-image: 
+            linear-gradient(oklch(var(--primary) / 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, oklch(var(--primary) / 0.1) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    /* Scanline effect */
+    .cyber-scanlines {
+        position: relative;
+    }
+
+    .cyber-scanlines::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            oklch(var(--primary) / 0.03) 2px,
+            oklch(var(--primary) / 0.03) 4px
+        );
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* Holographic gradient */
+    .cyber-holographic {
+        background: linear-gradient(
+            135deg,
+            oklch(var(--primary) / 0.1) 0%,
+            oklch(var(--secondary) / 0.1) 50%,
+            oklch(var(--accent) / 0.1) 100%
+        );
+    }
+
+    /* Pulsing animation */
+    @keyframes cyber-pulse {
+        0%, 100% {
+            opacity: 1;
+            box-shadow: 
+                0 0 10px oklch(var(--primary) / 0.3),
+                0 0 20px oklch(var(--primary) / 0.2);
+        }
+        50% {
+            opacity: 0.8;
+            box-shadow: 
+                0 0 15px oklch(var(--primary) / 0.5),
+                0 0 30px oklch(var(--primary) / 0.3);
+        }
+    }
+
+    .cyber-pulse {
+        animation: cyber-pulse 2s ease-in-out infinite;
+    }
+
+    /* Enhanced credit pulse animation for wallet auto-crediting */
+    @keyframes cyber-credit-pulse {
+        0% {
+            box-shadow: 
+                0 0 10px oklch(var(--accent) / 0.3),
+                0 0 20px oklch(var(--accent) / 0.2),
+                inset 0 0 20px oklch(var(--accent) / 0.1);
+            transform: scale(1);
+        }
+        25% {
+            box-shadow: 
+                0 0 25px oklch(var(--accent) / 0.6),
+                0 0 50px oklch(var(--accent) / 0.5),
+                0 0 75px oklch(var(--accent) / 0.3),
+                inset 0 0 30px oklch(var(--accent) / 0.2);
+            transform: scale(1.02);
+        }
+        50% {
+            box-shadow: 
+                0 0 30px oklch(var(--primary) / 0.6),
+                0 0 60px oklch(var(--primary) / 0.5),
+                0 0 90px oklch(var(--primary) / 0.3),
+                inset 0 0 40px oklch(var(--primary) / 0.2);
+            transform: scale(1.03);
+        }
+        75% {
+            box-shadow: 
+                0 0 25px oklch(var(--secondary) / 0.6),
+                0 0 50px oklch(var(--secondary) / 0.5),
+                0 0 75px oklch(var(--secondary) / 0.3),
+                inset 0 0 30px oklch(var(--secondary) / 0.2);
+            transform: scale(1.02);
+        }
+        100% {
+            box-shadow: 
+                0 0 10px oklch(var(--accent) / 0.3),
+                0 0 20px oklch(var(--accent) / 0.2),
+                inset 0 0 20px oklch(var(--accent) / 0.1);
+            transform: scale(1);
+        }
+    }
+
+    .cyber-credit-pulse {
+        animation: cyber-credit-pulse 2s ease-in-out 2;
+    }
+
+    /* Flicker animation */
+    @keyframes cyber-flicker {
+        0%, 100% { opacity: 1; }
+        41% { opacity: 1; }
+        42% { opacity: 0.8; }
+        43% { opacity: 1; }
+        45% { opacity: 0.9; }
+        46% { opacity: 1; }
+    }
+
+    .cyber-flicker {
+        animation: cyber-flicker 3s linear infinite;
+    }
+
+    /* Slide-in animation for progress bar and credit effects */
+    @keyframes cyber-slide-in {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    /* Glitch text effect */
+    @keyframes cyber-glitch {
+        0% {
+            text-shadow: 
+                2px 0 oklch(var(--primary)),
+                -2px 0 oklch(var(--secondary));
+        }
+        25% {
+            text-shadow: 
+                -2px 0 oklch(var(--primary)),
+                2px 0 oklch(var(--secondary));
+        }
+        50% {
+            text-shadow: 
+                2px 0 oklch(var(--secondary)),
+                -2px 0 oklch(var(--accent));
+        }
+        75% {
+            text-shadow: 
+                -2px 0 oklch(var(--accent)),
+                2px 0 oklch(var(--primary));
+        }
+        100% {
+            text-shadow: 
+                2px 0 oklch(var(--primary)),
+                -2px 0 oklch(var(--secondary));
+        }
+    }
+
+    /* Neon border */
+    .cyber-border {
+        border: 1px solid oklch(var(--primary) / 0.5);
+        box-shadow: 
+            inset 0 0 10px oklch(var(--primary) / 0.1),
+            0 0 10px oklch(var(--primary) / 0.2);
+    }
+
+    .cyber-border-secondary {
+        border: 1px solid oklch(var(--secondary) / 0.5);
+        box-shadow: 
+            inset 0 0 10px oklch(var(--secondary) / 0.1),
+            0 0 10px oklch(var(--secondary) / 0.2);
+    }
+
+    .cyber-border-accent {
+        border: 1px solid oklch(var(--accent) / 0.5);
+        box-shadow: 
+            inset 0 0 10px oklch(var(--accent) / 0.1),
+            0 0 10px oklch(var(--accent) / 0.2);
+    }
+}
+
+@layer utilities {
+    .text-shadow-glow {
+        text-shadow: 
+            0 0 10px oklch(var(--primary) / 0.5),
+            0 0 20px oklch(var(--primary) / 0.3);
+    }
+
+    .text-shadow-glow-secondary {
+        text-shadow: 
+            0 0 10px oklch(var(--secondary) / 0.5),
+            0 0 20px oklch(var(--secondary) / 0.3);
+    }
+
+    .text-shadow-glow-accent {
+        text-shadow: 
+            0 0 10px oklch(var(--accent) / 0.5),
+            0 0 20px oklch(var(--accent) / 0.3),
+            0 0 30px oklch(var(--accent) / 0.2);
+    }
+}

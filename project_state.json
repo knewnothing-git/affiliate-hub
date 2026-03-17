@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 8,
+  "summary": "Affiliate Hub is an Internet Computer (ICP) dapp that simulates an affiliate automation platform. Users authenticate via Internet Identity, create a profile, discover and select affiliate sectors, simulate enrollment into affiliate networks, and periodically sync mock earnings that automatically credit a multi-currency custodial wallet. The frontend provides a cyberpunk-themed dashboard for wallet balances, auto-credit events, transaction history, withdrawal requests (with fee calculation + confirmation), and automation status feedback. The Motoko backend exposes role-based access control, wallet/transaction and withdrawal request APIs, integrations/job/admin monitoring APIs, and HTTP outcall helpers (currently unused for real integrations).",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Internet Identity authentication (login/logout + persisted identity)",
+      "synonyms": [
+        "II auth",
+        "InternetIdentityProvider"
+      ],
+      "description": "Provides an authentication context backed by @dfinity/auth-client with login/logout, identity persistence across reloads, and status flags (initializing/logging-in/success/error).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Canister actor lifecycle management",
+      "synonyms": [
+        "useActor",
+        "actor creation"
+      ],
+      "description": "Creates an authenticated or anonymous backend actor based on the current identity; on identity change it invalidates and refetches dependent React Query caches; calls initializeAccessControl() on actor creation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Role-based access control with admin bootstrap",
+      "synonyms": [
+        "AccessControl",
+        "RBAC"
+      ],
+      "description": "Implements admin/user/guest roles; the first principal to initialize becomes admin, others become users; exposes getCallerUserRole, isCallerAdmin, and assignCallerUserRole; enforces permissions across backend APIs.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "User profile creation and retrieval",
+      "synonyms": [
+        "profile setup",
+        "saveCallerUserProfile",
+        "getCallerUserProfile"
+      ],
+      "description": "Supports saving and querying a caller profile (username, role, wallet address, avatar URL). Frontend shows ProfileSetupModal for profile initialization after login and stores wallet address as principal string.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Sector discovery and sector selection",
+      "synonyms": [
+        "discoverAffiliateSectors",
+        "SectorDiscovery"
+      ],
+      "description": "Allows users to discover mock affiliate sectors (competition, payout range, reliability), view them, confirm selection via dialog, persist a selected sector, and clear it.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Affiliate network enrollment simulation",
+      "synonyms": [
+        "simulateAffiliateEnrollment",
+        "AffiliateEnrollments"
+      ],
+      "description": "Simulates enrollment into a fixed set of networks for the selected sector, stores enrollments per user, displays enrollment statuses, and supports a recheck action.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Affiliate account mock provisioning and connection status simulation",
+      "synonyms": [
+        "createMockAffiliateAccount",
+        "updateConnectionStatus",
+        "simulateStatusChangeForAllAccounts"
+      ],
+      "description": "Creates mock affiliate accounts per network with generated credentials (apiKey/networkId), supports connection status updates with credential validation, and simulates status changes across all accounts; frontend auto-creates missing accounts for enrolled networks and provides credential reveal/copy UI.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Earnings synchronization (manual trigger + status/details)",
+      "synonyms": [
+        "triggerManualSync",
+        "getCallerSyncDetails"
+      ],
+      "description": "Manual sync triggers a mock earnings generation process that updates per-user sync state (syncing/upToDate/error), exposes status and details endpoints, and powers a frontend EarningsSync panel with progress visuals.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Wallet auto-credit events tracking",
+      "synonyms": [
+        "WalletCreditEvent",
+        "auto-credit"
+      ],
+      "description": "Records per-user wallet credit events when earnings sync completes (amount/currency/source network/timestamp) and exposes them via getWalletCreditEvents; frontend displays recent auto-credits with animation.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Multi-currency wallet balances",
+      "synonyms": [
+        "getWalletBalances",
+        "WalletOverview"
+      ],
+      "description": "Stores and returns per-user wallet balance entries (currency, amount, last sync). Frontend polls balances every 5 seconds and renders total balance and per-currency breakdown.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-11",
+      "title": "Transaction ledger and status workflow",
+      "synonyms": [
+        "addTransaction",
+        "getTransactions",
+        "pendingTransactions"
+      ],
+      "description": "Users can add deposit/withdrawal/conversion transactions (initially pending). Users can list their transactions; admins can list pending transactions and update transaction statuses.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-12",
+      "title": "Withdrawal request lifecycle (create, fee calc, confirm, list, admin status update)",
+      "synonyms": [
+        "createWithdrawalRequest",
+        "calculateWithdrawalFees",
+        "confirmWithdrawalRequest",
+        "updateWithdrawalStatus"
+      ],
+      "description": "Implements a withdrawal request system with balance validation and a variant result (success/error), fee breakdown calculation, user confirmation step storing a net amount, user list view, and admin status updates (pending/approved/rejected/completed). Frontend provides QuickActions withdrawal flow and a PendingWithdrawalRequests management panel.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-13",
+      "title": "Fee settings and fee configuration APIs",
+      "synonyms": [
+        "getFeeInputs",
+        "setFeeInputs",
+        "getFeeConfig",
+        "setFeeConfig"
+      ],
+      "description": "Supports admin-controlled fee input percentages (platform/exchange/conversion) used by withdrawal fee calculation, plus a separate global fee config (percentage + fixed fee) exposed via get/set endpoints.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-14",
+      "title": "Job scheduler management APIs",
+      "synonyms": [
+        "createJob",
+        "getAllJobs",
+        "updateJobStatus"
+      ],
+      "description": "Admin endpoints to create scheduled jobs (affiliate earnings sync, wallet balance update, report generation), list jobs, and update job status.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-15",
+      "title": "Affiliate integrations registry APIs",
+      "synonyms": [
+        "integrations",
+        "IntegrationConfig"
+      ],
+      "description": "Admin can add integration configurations and update integration status; users can query one integration or list all integrations.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-16",
+      "title": "System metrics and monitoring APIs",
+      "synonyms": [
+        "getSystemMetrics"
+      ],
+      "description": "Admin endpoint to retrieve basic system metrics (counts for users, transactions, integrations, and jobs).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-17",
+      "title": "Automation progress tracking and display",
+      "synonyms": [
+        "UserAutomationProgress",
+        "AutomationFeedback"
+      ],
+      "description": "Stores per-user automation progress statuses (enrollment/account sync/earnings sync/wallet credit) and exposes query and update endpoints; frontend polls and renders status lights and last sync info.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-18",
+      "title": "HTTP outcall helper module",
+      "synonyms": [
+        "http_request",
+        "outcall.mo"
+      ],
+      "description": "Provides GET/POST HTTP outcalls with a transform function stripping headers, sets a User-Agent header, adds an Idempotency-Key for POST, and manages a fixed cycles budget for requests.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-19",
+      "title": "Cyberpunk-themed frontend UX (dashboard, discovery, onboarding, theming)",
+      "synonyms": [
+        "UI",
+        "design system",
+        "tailwind theme"
+      ],
+      "description": "Implements Login, Loading, Profile Setup, Sector Discovery, and User Dashboard pages with cyberpunk styling, toasts, animations, theme toggle, and modular panels (wallet, transactions, quick actions, earnings sync, affiliate enrollments/accounts, withdrawals, onboarding hint).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-20",
+      "title": "URL parameter and secret handling utilities",
+      "synonyms": [
+        "urlParams",
+        "hash secret storage"
+      ],
+      "description": "Utility functions for reading parameters from query/hash, persisting them in sessionStorage, and extracting/removing secrets from the URL hash to reduce leakage risk.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-standardize-wallet-and-withdrawal-amount-units-end-to-end-so-that-all-wallet-balances-transactions-fee-calculations-and-withdrawal-request-amounts-are-consistently-treated-as-minor-units-e-g-cents-without-any-additional-re-scaling-or-reinterpretation",
+      "title": "Standardize wallet and withdrawal amount units end-to-end so that all wallet balances, transactions, fee calculations, and withdrawal request amounts are consistently treated as minor units (e.g., cents) without any additional re-scaling or reinterpretation.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Standardize withdrawal and wallet amount units so decimal withdrawal inputs are interpreted correctly end-to-end (frontend sends minor units; backend stores and processes the same minor units without re-scaling).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Enforce realistic wallet balance validation for withdrawals in the backend, ensuring a withdrawal cannot be created or confirmed if the available wallet balance (for the selected currency) is insufficient.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "On successful withdrawal confirmation, persist the updated withdrawal request status and apply the balance impact in a realistic way (deduct the withdrawal’s original amount from the caller’s wallet balance for that currency and record an associated withdrawal transaction), without changing the current UI or user flow.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Adjust mock earnings generation (and any other mock wallet credit paths) so credited wallet balances are consistent with the minor-unit representation used by withdrawals and fee calculations.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Enforce wallet balance validation in the backend for withdrawal creation and confirmation so a withdrawal cannot be created or confirmed if the available wallet balance for the selected currency is insufficient.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "On successful withdrawal confirmation, persist the updated withdrawal request status and apply realistic balance impact by deducting the withdrawal request’s original amount (minor units) from the caller’s wallet balance for that currency and recording an associated withdrawal transaction, without changing the current UI/user flow.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Adjust mock wallet credit paths (mock earnings generation and any other mock credits) so that credited wallet amounts are produced in the same minor-unit representation used by deposits, withdrawals, and fee calculations.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "ICP canister backend written in Motoko, using mo:core Map/List for in-canister state and an upgrade migration hook (currently pass-through).",
+    "Role-based access control module (admin/user/guest) with a bootstrap rule: first non-anonymous caller becomes admin; permissions enforced in most public methods.",
+    "Frontend is React + TypeScript using @tanstack/react-query for data fetching, caching, polling, and mutation-driven cache invalidation.",
+    "Custom hooks layer (useActor/useQueries/useInternetIdentity) centralizes authentication, actor creation, and all backend API calls.",
+    "Actor initialization calls initializeAccessControl() after identity-based actor creation to ensure roles are assigned before other calls.",
+    "Real-time-ish UX implemented via polling (e.g., wallet balances, credit events, earnings sync status, automation progress) at 5s intervals.",
+    "Cyberpunk design system implemented via Tailwind + custom CSS utilities/animations (glows, cut-corners, scanlines, credit pulse effects) and next-themes for dark/light toggling.",
+    "Withdrawal flow uses a two-step approach: create request (variant success/error) then confirm with calculated net amount from fee breakdown.",
+    "Mock/simulated automation: sector discovery, enrollments, affiliate accounts, and earnings sync are currently synthetic and do not yet use HTTP outcalls."
+  ],
+  "known_issues": [
+    "Transaction IDs are generated per currency but stored in a single global transactions Map keyed only by Nat; IDs can collide across currencies (e.g., USD #1 overwriting EUR #1).",
+    "Job IDs are generated per job type but stored in a single global jobs Map keyed only by Nat; IDs can collide across job types.",
+    "Wallet balances are stored as an append-only list of balance entries rather than aggregated per currency; lists can grow unbounded and may show duplicated currency entries.",
+    "Query methods attempt to initialize fee settings by mutating actor state (e.g., getFeeInputs and calculateWithdrawalFees paths); query-state mutations are not reliably persisted and can lead to confusing defaults behavior.",
+    "Withdrawal requests validate balance at creation time but do not reserve/lock funds; users can create multiple pending requests that collectively exceed balance.",
+    "confirmWithdrawalRequest updates the per-user requests map but does not explicitly re-add it to the top-level withdrawalRequests map; persistence depends on Map mutability semantics and is risky.",
+    "saveCallerUserProfile does not initialize automation progress; only registerUser() initializes default automation progress, but the frontend uses saveCallerUserProfile().",
+    "getTransactions(user) scans the entire transactions store to filter by user (O(n) per call), which will not scale with many transactions.",
+    "Earnings sync uses hardcoded mock earnings and does not integrate with real affiliate networks; HTTP outcall utilities exist but are not wired into integrations/sync.",
+    "Currency conversion action is present in the UI but disabled/unimplemented."
+  ],
+  "isFixRequest": true,
+  "generatedImages": [],
+  "gameProjectType": "none",
+  "projectName": "Affiliate Hub",
+  "clarification_mode": "pro",
+  "clarification_rounds": 0
+}

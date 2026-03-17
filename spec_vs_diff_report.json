@@ -1,0 +1,55 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T14:49:40.790Z",
+  "summary": "Diff clearly implements frontend-side minor-unit parsing/formatting utilities and applies them in withdrawal/deposit UI and display components. However, the backend enforcement/persistence requirements (balance validation at create+confirm, balance deduction, withdrawal transaction recording, and mock credit minor-unit correctness) are not evidenced in the provided backend diff summary (backend/main.mo content is truncated and does not show the relevant function logic). The diff also introduces a withdrawal-request schema migration adding an `approvedAmount` field, which is not requested by the BuildRequest.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Enforce wallet balance validation in the backend for withdrawal creation and confirmation so a withdrawal cannot be created or confirmed if the available wallet balance for the selected currency is insufficient.",
+      "reason": "The diff summary does not show any changes to `createWithdrawalRequest` or `confirmWithdrawalRequest` logic to perform currency-specific balance checks or to return `#error(...)`/fail deterministically when insufficient funds. backend/main.mo is truncated before any relevant function bodies are shown.",
+      "evidence": [
+        "backend/main.mo (truncated; no createWithdrawalRequest/confirmWithdrawalRequest logic shown)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "On successful withdrawal confirmation, persist confirmed status/confirmedAmount, deduct the original withdrawal amount from the caller’s wallet balance for that currency, and record an associated withdrawal transaction.",
+      "reason": "The diff summary does not include evidence of confirm-time state updates that persist `status = #confirmed` and `confirmedAmount`, nor wallet balance deduction, nor creation of a new `#withdrawal` transaction. backend/main.mo is truncated and no such logic is visible.",
+      "evidence": [
+        "backend/main.mo (truncated; no confirmWithdrawalRequest implementation / wallet mutation / transaction recording shown)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Adjust mock wallet credit paths (mock earnings generation and any other mock credits) so credited wallet amounts are produced in the same minor-unit representation used elsewhere.",
+      "reason": "No visible changes in the diff summary show updates to mock earnings/manual sync crediting logic to ensure amounts are in minor units (e.g., 120.00 -> 12000). backend/main.mo is truncated and does not show mock credit paths.",
+      "evidence": [
+        "backend/main.mo (truncated; mock credit/triggerManualSync paths not shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a persisted state migration and expanded WithdrawalRequest schema with a new `approvedAmount` field.",
+      "reason": "The BuildRequest focuses on minor-unit handling and backend balance validation/deduction for withdrawals; it does not request adding an `approvedAmount` field or performing a migration to introduce it.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo (imports Migration and uses `(with migration = Migration.run)`; WithdrawalRequest.Request includes `approvedAmount`)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/user/PendingWithdrawalRequests.tsx",
+    "frontend/src/components/user/QuickActions.tsx",
+    "frontend/src/components/user/TransactionHistory.tsx",
+    "frontend/src/components/user/WalletOverview.tsx",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/utils/money.ts",
+    "project_state.json"
+  ]
+}
